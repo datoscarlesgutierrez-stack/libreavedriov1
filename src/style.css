@@ -480,6 +480,13 @@ body.hero-revealing main {
   transform: translateY(0);
 }
 
+.main-nav.is-scroll-closing .nav-dropdown:hover .dropdown-menu {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+
 .dropdown-item {
   display: flex;
   align-items: center;
@@ -2035,7 +2042,6 @@ body.map-fullscreen-active {
     right: 0;
   }
 
-  .nav-dropdown:hover .dropdown-menu,
   .nav-dropdown.is-open .dropdown-menu {
     transform: translateY(0);
     opacity: 1;

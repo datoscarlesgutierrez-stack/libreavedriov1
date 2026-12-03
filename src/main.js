@@ -105,6 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         dropdown.addEventListener('mouseenter', () => {
+            if (nav) nav.classList.remove('is-scroll-closing');
             clearTimeout(activeCloseTimer);
             activeOpenTimer = setTimeout(openThis, 50);
         });
@@ -115,13 +116,33 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    function closeAllDropdowns() {
+        clearTimeout(activeCloseTimer);
+        clearTimeout(activeOpenTimer);
+        dropdownContainers.forEach((d) => d.classList.remove('is-open'));
+    }
+
     document.addEventListener('click', (e) => {
         if (!e.target.closest('.nav-dropdown')) {
-            clearTimeout(activeCloseTimer);
-            clearTimeout(activeOpenTimer);
-            dropdownContainers.forEach((d) => d.classList.remove('is-open'));
+            closeAllDropdowns();
         }
     });
+
+    // Cerrar desplegables automáticamente al hacer scroll para no estorbar
+    let lastScrollY = window.scrollY;
+    window.addEventListener('scroll', () => {
+        if (Math.abs(window.scrollY - lastScrollY) > 4) {
+            closeAllDropdowns();
+            if (nav) nav.classList.add('is-scroll-closing');
+        }
+        lastScrollY = window.scrollY;
+    }, { passive: true });
+
+    window.addEventListener('mousemove', () => {
+        if (nav && nav.classList.contains('is-scroll-closing')) {
+            nav.classList.remove('is-scroll-closing');
+        }
+    }, { passive: true });
 
     // 5. Polaroid Slideshow (granja.html)
     let polaroidInterval = null;
