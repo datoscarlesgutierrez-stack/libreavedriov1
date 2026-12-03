@@ -1,32 +1,6 @@
-# Configuración Central de Imágenes y Textos — Granja Libreavedrio
+# Configuración Central de Fotos y Polaroids — Granja Libreavedrio
 
-Edita este archivo para cambiar de forma centralizada las fotos, pies de foto (polaroids), textos de inicio, mapa y footer de toda la web.
-
----
-
-## Footer y Mapa
-- footer_izquierda: Piñuécar-Gandullas, Madrid
-- footer_derecha: Granja avícola ecológica · Sierra Norte
-- mapa_prefijo:
-- mapa_atribucion:
-- mapa_popup_titulo: GRANJA LIBREAVEDRIO
-- mapa_popup_subtitulo: Piñuécar-Gandullas, Sierra Norte
-- mapa_popup_boton: Abrir en Google Maps →
-
----
-
-## Inicio - Textos
-- eyebrow: LIBRES POR NATURALEZA
-- titulo: Huevos ecológicos desde la Sierra Norte de Madrid
-- texto: Nuestra granja apuesta por la soberanía local, la cooperación, el bienestar animal y la transparencia. Queremos convivir con nuestro entorno compartiendo nuestro camino desde el inicio. Ofrecemos huevos, simplemente huevos, producidos de manera consciente de que hay que hacer las cosas de manera diferente.
-- boton: CONOCE LA GRANJA
-- llegada_eyebrow: EN EL CORAZÓN DE LA SIERRA
-- llegada_titulo: CÓMO LLEGAR
-- llegada_texto: Estamos en una pequeña colina boscosa
-- llegada_linea_1: A 3 min de la salida 83 de la A1 hacia Aoslos.
-- llegada_linea_2: A 10 min de Buitrago del Lozoya.
-- llegada_boton: VER EN GOOGLE MAPS
-- llegada_nota: No dudes en visitarnos.
+Edita este archivo para cambiar de forma centralizada las fotos del fondo (Hero) y todas las tarjetas Polaroid / Post-it de la web.
 
 ---
 

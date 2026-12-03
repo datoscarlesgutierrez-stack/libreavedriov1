@@ -10,8 +10,6 @@ import { getPageFileName } from './utils.js';
  */
 export function parsePolaroidConfig(rawText = polaroidRaw) {
     const config = {
-        footerMap: {},
-        homeTexts: {},
         heroImages: [],
         polaroids: {}
     };
@@ -28,9 +26,7 @@ export function parsePolaroidConfig(rawText = polaroidRaw) {
 
         if (line.startsWith('## ')) {
             const heading = line.slice(3).trim().toLowerCase();
-            if (heading.includes('footer')) section = 'footerMap';
-            else if (heading.includes('inicio')) section = 'homeTexts';
-            else if (heading.includes('hero')) section = 'hero';
+            if (heading.includes('hero')) section = 'hero';
             else if (heading.includes('polaroids')) section = 'polaroids';
             else section = '';
             currentPolaroidPage = '';
@@ -48,14 +44,7 @@ export function parsePolaroidConfig(rawText = polaroidRaw) {
         if (!line.startsWith('- ')) continue;
         const item = line.slice(2).trim();
 
-        if (section === 'footerMap' || section === 'homeTexts') {
-            const colonIdx = item.indexOf(':');
-            if (colonIdx !== -1) {
-                const key = item.slice(0, colonIdx).trim();
-                const val = item.slice(colonIdx + 1).trim();
-                config[section][key] = val;
-            }
-        } else if (section === 'hero') {
+        if (section === 'hero') {
             config.heroImages.push(item);
         } else if (section === 'polaroids' && currentPolaroidPage) {
             const parts = item.split('|').map(p => p.trim());
@@ -99,55 +88,6 @@ export function applyHeroConfig() {
         const activeClass = idx === (activeIdx % targetSrcs.length) ? ' active' : '';
         return `<img src="${src}" alt="Bosque Granja ${idx + 1}" class="hero-slide${activeClass}">`;
     }).join('\n');
-}
-
-/**
- * Aplica los textos configurables del footer y la portada (index.html).
- */
-export function applyTextsConfig() {
-    const fm = polaroidConfig.footerMap;
-    if (fm.footer_izquierda !== undefined) {
-        const leftEl = document.querySelector('.footer-col-left .footer-item');
-        if (leftEl && fm.footer_izquierda) leftEl.textContent = fm.footer_izquierda;
-    }
-    if (fm.footer_derecha !== undefined) {
-        const rightEl = document.querySelector('.footer-col-right .footer-item');
-        if (rightEl && fm.footer_derecha) rightEl.textContent = fm.footer_derecha;
-    }
-
-    const page = getPageFileName(window.location.href);
-    if (page !== 'index.html') return;
-
-    const ht = polaroidConfig.homeTexts;
-    const setText = (selector, value) => {
-        if (value === undefined || value === '') return;
-        const el = document.querySelector(selector);
-        if (el) el.textContent = value;
-    };
-
-    setText('.home-hero-content .intro-eyebrow', ht.eyebrow);
-    setText('.home-intro-title', ht.titulo);
-    setText('.home-intro-text', ht.texto);
-
-    const ctaBtn = document.querySelector('.home-hero-content .btn-editorial-cta');
-    if (ctaBtn && ht.boton) {
-        ctaBtn.innerHTML = `${ht.boton} <span class="btn-arrow">↗</span>`;
-    }
-
-    setText('#ubicacion .intro-eyebrow', ht.llegada_eyebrow);
-    setText('#ubicacion .map-title', ht.llegada_titulo);
-    setText('#ubicacion .map-lead-text', ht.llegada_texto);
-
-    const dirPs = document.querySelectorAll('#ubicacion .map-directions-list p');
-    if (dirPs[0] && ht.llegada_linea_1) dirPs[0].textContent = ht.llegada_linea_1;
-    if (dirPs[1] && ht.llegada_linea_2) dirPs[1].textContent = ht.llegada_linea_2;
-
-    const mapCta = document.querySelector('#ubicacion .map-btn-wrapper .btn-editorial-cta');
-    if (mapCta && ht.llegada_boton) {
-        mapCta.innerHTML = `${ht.llegada_boton} <span class="btn-arrow">↗</span>`;
-    }
-
-    setText('#ubicacion .map-note-red', ht.llegada_nota);
 }
 
 /**

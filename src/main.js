@@ -5,7 +5,7 @@ import L from 'leaflet';
 import { initHeroSlideshow, playIntroAnimation, triggerLogoReplaySequence, advanceHeroSlide } from './animations.js';
 import { alignLogoSubtitle } from './subtitle.js';
 import { getPageFileName, getCssConfigBool } from './utils.js';
-import { polaroidConfig, applyHeroConfig, applyTextsConfig, applyPagePolaroids } from './polaroidConfig.js';
+import { applyHeroConfig, applyPagePolaroids } from './polaroidConfig.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     // Permitir reiniciar intro con ?intro=reset en la URL
@@ -533,17 +533,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 position: 'bottomleft'
             }).addTo(leafletMapInstance);
 
-            // Atribución y prefijo de Leaflet configurables desde polaroid.md
-            const fm = polaroidConfig.footerMap;
-            const mapPrefix = fm.mapa_prefijo || '';
-            const mapAttr = fm.mapa_atribucion || '';
-
             if (leafletMapInstance.attributionControl) {
-                leafletMapInstance.attributionControl.setPrefix(mapPrefix ? mapPrefix : false);
+                leafletMapInstance.attributionControl.setPrefix(false);
             }
 
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: mapAttr || false,
+                attribution: false,
                 maxZoom: 19
             }).addTo(leafletMapInstance);
 
@@ -558,9 +553,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const marker = L.marker(mapCoords, { icon: customIcon }).addTo(leafletMapInstance);
             const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapCoords[0]},${mapCoords[1]}`;
 
-            const popupTitle = fm.mapa_popup_titulo || 'GRANJA LIBREAVEDRIO';
-            const popupSubtitle = fm.mapa_popup_subtitulo || 'Piñuécar-Gandullas, Sierra Norte';
-            const popupBtnText = fm.mapa_popup_boton || 'Abrir en Google Maps &rarr;';
+            const popupTitle = 'GRANJA LIBREAVEDRIO';
+            const popupSubtitle = 'Piñuécar-Gandullas, Sierra Norte';
+            const popupBtnText = 'Abrir en Google Maps &rarr;';
 
             const popupContent = `
                 <div class="map-popup-card">
@@ -799,10 +794,9 @@ document.addEventListener('DOMContentLoaded', () => {
         document.addEventListener('click', handleReveal);
     }
 
-    // Inicializador global de componentes por página (centralizado desde polaroid.md)
+    // Inicializador global de componentes por página (polaroids desde polaroid.md)
     function initPageFeatures() {
         applyPagePolaroids();
-        applyTextsConfig();
         initLeafletMap();
         initPolaroid();
         initPostitSlider();
