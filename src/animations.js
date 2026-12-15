@@ -75,6 +75,7 @@ export function playIntroAnimation(isReplay = false) {
     // Limpieza de clases previas
     hero.classList.remove('reversing', 'expand-full', 'step-logo', 'step-shrink', 'step-buttons');
     hero.classList.add('is-animating');
+    document.documentElement.classList.remove('intro-pending');
 
     if (isReplay) {
         hero.classList.add('replay-intro');

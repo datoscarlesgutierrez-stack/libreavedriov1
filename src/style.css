@@ -94,11 +94,13 @@ body.hero-revealing main {
 }
 
 /* Initial Home Animation States */
+html.intro-pending .hero-intro,
 .hero-intro.is-animating {
   height: 100vh;
   min-height: 100vh;
 }
 
+html.intro-pending .hero-intro .logo-wrapper,
 .hero-intro.is-animating .logo-wrapper {
   opacity: 0;
   transform: scale(0.9);
@@ -111,6 +113,7 @@ body.hero-revealing main {
   transform: scale(1) !important;
 }
 
+html.intro-pending .hero-intro .main-menu>*,
 .hero-intro.is-animating .main-menu>* {
   opacity: 0;
   transform: translateY(16px);
@@ -1914,6 +1917,7 @@ body.map-fullscreen-active {
     padding-bottom: 0.8rem;
   }
 
+  html.intro-pending .hero-intro,
   .hero-intro.is-animating {
     height: 100vh;
     min-height: 100vh;
