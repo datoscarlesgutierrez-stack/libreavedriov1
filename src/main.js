@@ -815,9 +815,75 @@ document.addEventListener('DOMContentLoaded', () => {
         document.addEventListener('click', handleReveal);
     }
 
+    // 9. Campaña Verkami (activación y fecha límite configurables desde src/config.css)
+    let verkamiTimer = null;
+    function initVerkamiCountdown() {
+        if (verkamiTimer) {
+            clearInterval(verkamiTimer);
+            verkamiTimer = null;
+        }
+
+        const verkamiEnabled = getCssConfigBool('--verkami-enabled', true);
+        document.documentElement.classList.toggle('verkami-disabled', !verkamiEnabled);
+        if (!verkamiEnabled) return;
+
+        const clock = document.getElementById('verkami-countdown');
+        if (!clock) return;
+
+        const labelEl = document.getElementById('verkami-status-label');
+        const rawEndDate = (getComputedStyle(document.documentElement).getPropertyValue('--verkami-end-date') || '')
+            .trim()
+            .replace(/^['"]|['"]$/g, '');
+        const parsedEnd = rawEndDate ? new Date(rawEndDate).getTime() : NaN;
+        const campaignEnd = !isNaN(parsedEnd)
+            ? parsedEnd
+            : new Date('2027-01-30T00:00:00+01:00').getTime();
+
+        const cards = {
+            days: clock.querySelector('.flap-card[data-unit="days"]'),
+            hours: clock.querySelector('.flap-card[data-unit="hours"]'),
+            minutes: clock.querySelector('.flap-card[data-unit="minutes"]')
+        };
+
+        function setCardValue(card, valStr) {
+            if (!card) return;
+            const span = card.querySelector('.flap-value');
+            if (!span || span.textContent === valStr) return;
+
+            card.classList.remove('is-flipping');
+            void card.offsetWidth;
+            span.textContent = valStr;
+            card.classList.add('is-flipping');
+        }
+
+        function tick() {
+            const now = Date.now();
+            const diff = Math.max(0, campaignEnd - now);
+
+            if (labelEl) {
+                labelEl.textContent = diff > 0
+                    ? 'AÚN ESTÁS A TIEMPO DE SUMARTE AL PROYECTO · QUEDAN'
+                    : 'CAMPAÑA FINALIZADA · ¡GRACIAS POR APOYARNOS!';
+            }
+
+            const totalMinutes = Math.floor(diff / 60000);
+            const days = Math.floor(totalMinutes / 1440);
+            const hours = Math.floor((totalMinutes % 1440) / 60);
+            const minutes = totalMinutes % 60;
+
+            setCardValue(cards.days, String(days).padStart(2, '0'));
+            setCardValue(cards.hours, String(hours).padStart(2, '0'));
+            setCardValue(cards.minutes, String(minutes).padStart(2, '0'));
+        }
+
+        tick();
+        verkamiTimer = setInterval(tick, 10000);
+    }
+
     // Inicializador global de componentes por página (polaroids desde polaroid.md)
     function initPageFeatures() {
         applyPagePolaroids();
+        initVerkamiCountdown();
         initLeafletMap();
         initPolaroid();
         initPostitSlider();
@@ -892,6 +958,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (polaroidInterval) {
                     clearInterval(polaroidInterval);
                     polaroidInterval = null;
+                }
+                if (verkamiTimer) {
+                    clearInterval(verkamiTimer);
+                    verkamiTimer = null;
                 }
 
                 currentMain.style.transition = 'opacity 0.14s ease';

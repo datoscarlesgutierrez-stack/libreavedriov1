@@ -266,4 +266,15 @@
 
    --footer-mobile-spacing: 0.35rem;
    /* Espacio vertical entre los 2 textos del footer en versión móvil */
+
+
+   /* ===========================================================================
+     📣  CAMPAÑA VERKAMI — Activación y fecha de finalización
+     =========================================================================== */
+
+   --verkami-enabled: true;
+   /* 'true' = mostrar la campaña en Inicio, Historia y Pedidos | 'false' = ocultarla en toda la web */
+
+   --verkami-end-date: "2027-01-30T00:00:00+01:00";
+   /* Fecha límite del crowdfunding (formato YYYY-MM-DDTHH:MM:SS+01:00). Cámbiala si amplías la campaña */
 }

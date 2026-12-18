@@ -2282,3 +2282,220 @@ body.map-fullscreen-active {
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
   color: #ffffff !important;
 }
+
+/* =====================================================================
+   15. VERKAMI (BANDA UNIFORME CON BORDE IZQUIERDO ROJO Y SPLIT-FLAP CLOCK)
+   ===================================================================== */
+html.verkami-disabled [data-verkami] {
+  display: none !important;
+}
+
+.verkami-home-band {
+  width: 100%;
+  margin: 2.4rem 0 3rem 0;
+  padding: 1.35rem 1.6rem;
+  border-left: 3.5px solid var(--color-wine, #821723);
+  background: rgba(254, 243, 199, 0.32);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  box-sizing: border-box;
+}
+
+.verkami-subpage-band {
+  margin: 2.2rem 0;
+}
+
+.verkami-band-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-marker);
+  margin: 0.15rem 0 0.45rem 0;
+}
+
+.verkami-home-copy {
+  flex: 1 1 auto;
+  text-align: left;
+}
+
+.verkami-band-eyebrow {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-wine, #821723);
+  margin-bottom: 0.4rem;
+}
+
+.verkami-band-text {
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #333;
+  margin: 0;
+}
+
+.verkami-inline-link {
+  color: var(--color-wine, #821723);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.verkami-inline-link:hover {
+  color: var(--color-accent, #c2410c);
+}
+
+/* Reloj Split-Flap (cuadrados blancos estilo estación de tren con rotación vertical) */
+.split-flap-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  perspective: 500px;
+}
+
+.flap-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.flap-card {
+  position: relative;
+  width: 46px;
+  height: 50px;
+  background: #ffffff;
+  border: 1.5px solid var(--color-marker);
+  border-radius: 5px;
+  box-shadow: 2px 2px 0 var(--color-marker);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+/* Línea central horizontal de bisagra estilo estación de tren */
+.flap-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(16, 16, 16, 0.16);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.flap-value {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--color-marker);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.flap-card.is-flipping {
+  animation: splitFlapRotate 0.42s cubic-bezier(0.25, 0.85, 0.35, 1);
+}
+
+@keyframes splitFlapRotate {
+  0% {
+    transform: rotateX(0deg);
+  }
+  45% {
+    transform: rotateX(-85deg);
+    background-color: #f4efe3;
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.flap-label {
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #555;
+  text-transform: uppercase;
+}
+
+.flap-sep {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--color-marker);
+  padding-bottom: 1rem;
+  opacity: 0.6;
+}
+
+.verkami-editorial-box {
+  width: 100%;
+  margin: 2.5rem 0 2rem 0;
+  padding: 2rem 2.5rem;
+  background: rgba(254, 243, 199, 0.35);
+  border: 1.8px solid var(--color-marker);
+  border-radius: var(--nav-btn-radius, 50px);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.verkami-box-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-marker);
+  margin: 0.35rem 0 0.75rem 0;
+}
+
+.verkami-box-text {
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: #2c2c2c;
+  margin-bottom: 1.35rem;
+}
+
+@media (max-width: 900px) {
+  .verkami-home-band {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.15rem 1.1rem;
+  }
+
+  .split-flap-clock {
+    align-self: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .flap-card {
+    width: 40px;
+    height: 44px;
+  }
+
+  .flap-value {
+    font-size: 1.08rem;
+  }
+
+  .verkami-editorial-box {
+    padding: 1.4rem 1.25rem;
+    margin: 2rem 0 1.5rem 0;
+  }
+}
