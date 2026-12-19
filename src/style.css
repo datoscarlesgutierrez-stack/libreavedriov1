@@ -2046,6 +2046,13 @@ body.map-fullscreen-active {
     right: 0;
   }
 
+  .nav-dropdown:hover .dropdown-menu {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+  }
+
   .nav-dropdown.is-open .dropdown-menu {
     transform: translateY(0);
     opacity: 1;
@@ -2474,13 +2481,29 @@ html.verkami-disabled [data-verkami] {
 @media (max-width: 900px) {
   .verkami-home-band {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1.25rem;
+    align-items: stretch;
+    gap: 1rem;
     padding: 1.15rem 1.1rem;
   }
 
+  .verkami-home-copy {
+    display: contents;
+  }
+
+  .verkami-band-eyebrow {
+    order: 1;
+    text-align: center;
+    margin-bottom: 0;
+  }
+
   .split-flap-clock {
+    order: 2;
     align-self: center;
+  }
+
+  .verkami-band-text {
+    order: 3;
+    text-align: left;
   }
 }
 

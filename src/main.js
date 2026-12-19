@@ -104,13 +104,17 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
+        const isFinePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
         dropdown.addEventListener('mouseenter', () => {
+            if (!isFinePointer()) return;
             if (nav) nav.classList.remove('is-scroll-closing');
             clearTimeout(activeCloseTimer);
             activeOpenTimer = setTimeout(openThis, 50);
         });
 
         dropdown.addEventListener('mouseleave', () => {
+            if (!isFinePointer()) return;
             clearTimeout(activeOpenTimer);
             activeCloseTimer = setTimeout(closeThis, 850);
         });
@@ -128,18 +132,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Cerrar desplegables automáticamente al hacer scroll para no estorbar
+    // Cerrar desplegables automáticamente al hacer scroll o deslizar en móvil
     let lastScrollY = window.scrollY;
     window.addEventListener('scroll', () => {
-        if (Math.abs(window.scrollY - lastScrollY) > 4) {
+        const hasOpen = document.querySelector('.nav-dropdown.is-open');
+        if (hasOpen || Math.abs(window.scrollY - lastScrollY) > 4) {
             closeAllDropdowns();
             if (nav) nav.classList.add('is-scroll-closing');
         }
         lastScrollY = window.scrollY;
     }, { passive: true });
 
+    window.addEventListener('touchmove', () => {
+        if (document.querySelector('.nav-dropdown.is-open')) {
+            closeAllDropdowns();
+            if (nav) nav.classList.add('is-scroll-closing');
+        }
+    }, { passive: true });
+
+    document.addEventListener('touchstart', (e) => {
+        if (!e.target.closest('.nav-dropdown')) {
+            closeAllDropdowns();
+        }
+    }, { passive: true });
+
     window.addEventListener('mousemove', () => {
-        if (nav && nav.classList.contains('is-scroll-closing')) {
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && nav && nav.classList.contains('is-scroll-closing')) {
             nav.classList.remove('is-scroll-closing');
         }
     }, { passive: true });
@@ -862,7 +880,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (labelEl) {
                 labelEl.textContent = diff > 0
-                    ? 'AÚN ESTÁS A TIEMPO DE SUMARTE AL PROYECTO · QUEDAN'
+                    ? 'ESTÁS A TIEMPO DE SUMARTE AL PROYECTO · QUEDAN'
                     : 'CAMPAÑA FINALIZADA · ¡GRACIAS POR APOYARNOS!';
             }
 
