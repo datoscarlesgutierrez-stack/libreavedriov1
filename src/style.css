@@ -724,6 +724,21 @@ html.intro-pending .hero-intro .main-menu>*,
   text-align: left;
 }
 
+.home-hero-actions {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.editorial-cta-group {
+  text-align: center;
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
 /* Columna Derecha: Tarjeta Post-It limpia con una tira de celo superior centrada */
 .home-hero-visual {
   display: flex;
@@ -2091,10 +2106,25 @@ body.map-fullscreen-active {
     margin-bottom: 1.75rem;
   }
 
+  .home-hero-actions,
+  .editorial-cta-group,
+  .subpage-nav-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .home-hero-actions .btn-editorial-cta,
+  .editorial-cta-group .btn-editorial-cta,
+  .subpage-nav-wrapper .btn-editorial-cta,
+  .verkami-home-band .btn-editorial-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
   .btn-editorial-cta {
     padding: 0.75rem 1.45rem;
     font-size: 0.78rem;
-    margin-bottom: 2.2rem;
   }
 
   .home-hero-visual {
