@@ -2350,6 +2350,10 @@ html.verkami-disabled [data-verkami] {
   margin: 0;
 }
 
+.verkami-home-cta {
+  margin-top: 0.95rem;
+}
+
 .verkami-inline-link {
   color: var(--color-wine, #821723);
   font-weight: 700;
@@ -2504,6 +2508,12 @@ html.verkami-disabled [data-verkami] {
   .verkami-home-band:not(.verkami-subpage-band) .verkami-band-text {
     order: 3;
     text-align: left;
+  }
+
+  .verkami-home-band:not(.verkami-subpage-band) .verkami-home-cta {
+    order: 4;
+    align-self: center;
+    margin-top: 0.25rem;
   }
 
   .verkami-subpage-band .btn-editorial-cta {
