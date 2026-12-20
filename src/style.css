@@ -1206,18 +1206,20 @@ html.intro-pending .hero-intro .main-menu>*,
 .triptico-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  grid-template-rows: auto auto 1fr;
+  column-gap: 2rem;
+  row-gap: 0;
   align-items: stretch;
 }
 
 .triptico-card {
-  background: linear-gradient(180deg, #ffffff 50%, #E7DCCF 50%);
+  background: #E7DCCF;
   border: 1.8px solid var(--color-marker, #1a1a1a);
   box-shadow: 4px 4px 0 var(--color-marker, #1a1a1a);
-  padding: 2.2rem 1.6rem 2rem 1.6rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  padding: 0;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
   text-align: left;
   position: relative;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -1231,7 +1233,7 @@ html.intro-pending .hero-intro .main-menu>*,
 .triptico-card.featured-center {
   border-color: var(--color-wine, #821723);
   box-shadow: 5px 5px 0 var(--color-wine, #821723);
-  background: linear-gradient(180deg, #ffffff 50%, #E7DCCF 50%);
+  background: #E7DCCF;
 }
 
 .triptico-card.featured-center:hover {
@@ -1243,7 +1245,8 @@ html.intro-pending .hero-intro .main-menu>*,
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  flex: 1;
+  background: #ffffff;
+  padding: 2.2rem 1.6rem 0.5rem 1.6rem;
 }
 
 .triptico-title {
@@ -1270,8 +1273,9 @@ html.intro-pending .hero-intro .main-menu>*,
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 1.5rem 0;
-  padding: 0.5rem 0;
+  margin: 0;
+  padding: 1.5rem 1.6rem;
+  background: linear-gradient(180deg, #ffffff 50%, #E7DCCF 50%);
 }
 
 .triptico-icon-frame {
@@ -1297,11 +1301,10 @@ html.intro-pending .hero-intro .main-menu>*,
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  flex: 1;
-  background: transparent;
+  background: #E7DCCF;
   border: none;
   border-radius: 0;
-  padding: 1.2rem 0.2rem 0.2rem 0.2rem;
+  padding: 0.8rem 1.6rem 2rem 1.6rem;
 }
 
 .triptico-subtitle {
@@ -1313,6 +1316,18 @@ html.intro-pending .hero-intro .main-menu>*,
   letter-spacing: 0.03em;
   margin: 0 0 0.65rem 0;
   line-height: 1.3;
+}
+
+.triptico-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  font-family: var(--font-body, 'Open Sans', sans-serif);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #333333;
 }
 
 
@@ -1863,7 +1878,18 @@ body.map-fullscreen-active {
 @media (max-width: 992px) {
   .triptico-grid {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
     gap: 2.2rem;
+  }
+
+  .triptico-card {
+    display: flex;
+    flex-direction: column;
+    grid-row: auto;
+  }
+
+  .triptico-bottom {
+    flex: 1;
   }
 }
 
@@ -2114,15 +2140,9 @@ body.map-fullscreen-active {
     gap: 0.75rem;
   }
 
-  .home-hero-actions .btn-editorial-cta,
-  .editorial-cta-group .btn-editorial-cta,
-  .subpage-nav-wrapper .btn-editorial-cta,
-  .verkami-home-band .btn-editorial-cta {
+  .btn-editorial-cta {
     width: 100%;
     justify-content: center;
-  }
-
-  .btn-editorial-cta {
     padding: 0.75rem 1.45rem;
     font-size: 0.78rem;
   }
@@ -2192,6 +2212,25 @@ body.map-fullscreen-active {
 
   .map-note-red {
     font-size: 1.25rem;
+  }
+
+  .contact-info-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-info-item {
+    order: 2;
+  }
+
+  .contact-info-item:first-child {
+    order: 0;
+  }
+
+  .contact-maps-btn-wrapper {
+    order: 1;
+    margin-top: 0 !important;
+    margin-bottom: 1.5rem;
   }
 
   .content-section {
