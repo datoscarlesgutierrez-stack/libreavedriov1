@@ -41,7 +41,7 @@ Edita este archivo para cambiar de forma centralizada las fotos del fondo (Hero)
 - imagen: images/Nave/5-Nave.jpg | caption: Ventilación natural, ponederos y aseladeros confortables. | alt: Equipamiento del gallinero | pos: center 50%
 - imagen: images/Nave/2-Nave.jpg | caption: Instalación fotovoltaica y agua de sondeo propio. | alt: Detalle del gallinero avícola | pos: center 50%
 - imagen: images/Nave/6-Nave.jpg | caption: Acceso directo al parque arbolado durante todo el día. | alt: Vista del gallinero desde el parque | pos: center 50%
-- imagen: images/Nave/7-Nave.jpg | caption: Superando las exigencias de la normativa ecológica. | alt: Preparación del gallinero en Piñuécar-Gandullas | pos: center 50%
+- imagen: images/Nave/7-Nave.jpg | caption: Porche de la nave para cuando la normativa no permita salir al parque. | alt: Preparación del gallinero en Piñuécar-Gandullas | pos: center 50%
 - imagen: images/Nave/8-Nave.jpg | caption: Vista panorámica de la nave integrada en la Sierra Norte. | alt: Vista panorámica de la nave y su cubierta en el entorno de la Sierra Norte | pos: center 50%
 
 ### granja-parque.html
